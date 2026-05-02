@@ -131,8 +131,7 @@ a.active {
 .badge.pending  { background: #7a5a1a; color: #ffd96e; }
 
 /* ─── Buttons ─── */
-.back-btn, .details-btn {
-  margin-top: 1rem;
+.back-btn, .details-btn, .add-btn, .submit-btn {
   padding: 0.6rem 1.5rem;
   border: none;
   border-radius: 30px;
@@ -144,6 +143,7 @@ a.active {
 .back-btn {
   background: #0f3460;
   color: #e0e0e0;
+  margin-top: 1rem;
 }
 
 .back-btn:hover {
@@ -151,12 +151,85 @@ a.active {
   transform: translateY(-2px);
 }
 
-.details-btn {
+.details-btn, .add-btn, .submit-btn {
   background: #e94560;
   color: #fff;
 }
 
-.details-btn:hover {
+.details-btn:hover, .add-btn:hover, .submit-btn:hover {
   background: #c73652;
   transform: translateY(-2px);
+}
+
+.submit-btn:disabled {
+  background: #555;
+  color: #888;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ─── Suggestion List Header ─── */
+.header-list {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.header-list h2 {
+  margin: 0;
+  color: #e94560;
+}
+
+/* ─── Form Container ─── */
+.form-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  color: #333;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #16213e;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #f9f9f9;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #e94560;
+  background: #fff;
+}
+
+.form-group input[readonly] {
+  background: #eee;
+  cursor: default;
+}
+
+.error {
+  color: #e94560;
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
 }

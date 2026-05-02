@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Suggestion } from '../../../../models/suggestion';
-import { SuggestionService } from '../../../../core/services/suggestion.service';
+import { Suggestion } from '../../../models/suggestion';
+import { SuggestionService } from '../../../core/services/suggestion.service';
 
 @Component({
   selector: 'app-suggestion-details',
   templateUrl: './suggestion-details.component.html',
-  styleUrls: ['./suggestion-details.component.css']
+  styleUrl: './suggestion-details.component.css'
 })
 export class SuggestionDetailsComponent implements OnInit {
 

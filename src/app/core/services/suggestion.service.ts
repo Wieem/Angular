@@ -55,4 +55,10 @@ export class SuggestionService {
     const s = this.getById(id);
     if (s) s.nbLikes++;
   }
+
+  addSuggestion(suggestion: Suggestion): void {
+    const newId = this.suggestions.length > 0 ? Math.max(...this.suggestions.map(s => s.id)) + 1 : 1;
+    suggestion.id = newId;
+    this.suggestions.push({ ...suggestion });
+  }
 }
