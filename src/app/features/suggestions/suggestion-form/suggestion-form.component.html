@@ -1,4 +1,5 @@
 <div class="form-container">
+  <h2>{{ isEditMode ? 'Modifier la suggestion' : 'Ajouter une nouvelle suggestion' }}</h2>
   <form [formGroup]="suggestionForm" (ngSubmit)="onSubmit()">
     
     <div class="form-group">

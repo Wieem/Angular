@@ -21,13 +21,24 @@ export class SuggestionDetailsComponent implements OnInit {
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
-    this.suggestion = this.suggestionService.getById(id);
-    if (!this.suggestion) {
-      this.notFound = true;
-    }
+    this.suggestionService.getSuggestionById(id).subscribe({
+      next: (data) => {
+        this.suggestion = data;
+        this.notFound = false;
+      },
+      error: () => {
+        this.notFound = true;
+      }
+    });
   }
 
   backToList(): void {
     this.router.navigate(['/suggestions']);
+  }
+
+  goToUpdate(): void {
+    if (this.suggestion) {
+      this.router.navigate(['/suggestions/edit', this.suggestion.id]);
+    }
   }
 }

@@ -19,7 +19,10 @@
     <span class="likes">👍 {{ suggestion.nbLikes }} like(s)</span>
   </div>
 
-  <button (click)="backToList()" class="back-btn">← Retour à la liste</button>
+  <div class="actions-details">
+    <button (click)="backToList()" class="back-btn">← Retour à la liste</button>
+    <button (click)="goToUpdate()" class="update-btn">✏️ Modifier</button>
+  </div>
 </div>
 
 <ng-template #notFoundTpl>

@@ -19,7 +19,13 @@ export class SuggestionsComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.suggestions = this.suggestionService.getAll();
+    this.loadSuggestions();
+  }
+
+  loadSuggestions(): void {
+    this.suggestionService.getSuggestionsList().subscribe((data) => {
+      this.suggestions = data;
+    });
   }
 
   get filteredSuggestions(): Suggestion[] {
@@ -30,10 +36,22 @@ export class SuggestionsComponent implements OnInit {
   }
 
   likeSuggestion(s: Suggestion): void {
-    this.suggestionService.like(s.id);
+    const updatedLikes = s.nbLikes + 1;
+    this.suggestionService.updateLikes(s.id, updatedLikes).subscribe(() => {
+      s.nbLikes = updatedLikes;
+    });
   }
 
   viewDetails(id: number): void {
     this.router.navigate(['/suggestions', id]);
+  }
+
+  deleteSuggestion(id: number): void {
+    if (confirm('Voulez-vous vraiment supprimer cette suggestion ?')) {
+      this.suggestionService.deleteSuggestion(id).subscribe(() => {
+        this.loadSuggestions();
+        this.router.navigate(['/suggestions']);
+      });
+    }
   }
 }

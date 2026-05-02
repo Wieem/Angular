@@ -151,13 +151,22 @@ a.active {
   transform: translateY(-2px);
 }
 
-.details-btn, .add-btn, .submit-btn {
+.details-btn, .add-btn, .submit-btn, .update-btn, .delete-btn {
   background: #e94560;
   color: #fff;
 }
 
-.details-btn:hover, .add-btn:hover, .submit-btn:hover {
+.details-btn:hover, .add-btn:hover, .submit-btn:hover, .update-btn:hover {
   background: #c73652;
+  transform: translateY(-2px);
+}
+
+.delete-btn {
+  background: #ff4d4d;
+}
+
+.delete-btn:hover {
+  background: #cc0000;
   transform: translateY(-2px);
 }
 
