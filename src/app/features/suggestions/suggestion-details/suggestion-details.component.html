@@ -1,0 +1,30 @@
+<div class="detail-container" *ngIf="suggestion; else notFoundTpl">
+
+  <h2>{{ suggestion.title }}</h2>
+
+  <p class="category">
+    <strong>Catégorie :</strong> {{ suggestion.category }}
+  </p>
+
+  <p class="date">
+    <strong>Date :</strong> {{ suggestion.date | date:'dd MMMM yyyy' }}
+  </p>
+
+  <p class="description">{{ suggestion.description }}</p>
+
+  <div class="status-row">
+    <span *ngIf="suggestion.status === 'acceptee'"  class="badge accepted">ACCEPTÉE</span>
+    <span *ngIf="suggestion.status === 'refusee'"   class="badge refused">REFUSÉE</span>
+    <span *ngIf="suggestion.status === 'en_attente'" class="badge pending">EN ATTENTE</span>
+    <span class="likes">👍 {{ suggestion.nbLikes }} like(s)</span>
+  </div>
+
+  <button (click)="backToList()" class="back-btn">← Retour à la liste</button>
+</div>
+
+<ng-template #notFoundTpl>
+  <div class="detail-container">
+    <h2>Suggestion introuvable</h2>
+    <button (click)="backToList()" class="back-btn">← Retour à la liste</button>
+  </div>
+</ng-template>
